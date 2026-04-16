@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام إدارة قسم جذع مشترك علمي 3</title>
+  
+  <!-- Google Fonts - Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <i class="fas fa-school"></i>
+        <span>نظام إدارة القسم</span>
+      </div>
+      <div class="navbar-menu">
+        <a href="#" class="nav-link">الرئيسية</a>
+        <a href="#students" class="nav-link">التلاميذ</a>
+        <a href="#subjects" class="nav-link">المواد</a>
+        <a href="#announcements" class="nav-link">الإعلانات</a>
+        <a href="#top-students" class="nav-link">أفضل التلاميذ</a>
+        <button id="adminBtn" class="btn-admin">لوحة التحكم</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header Section -->
+  <header class="header">
+    <div class="header-content">
+      <h1>صفحة قسم جذع مشترك علمي 3</h1>
+      <h4>ثانوية أسماء بنت أبي بكر - عين البيضاء 04</h4>
+      <p class="welcome-message">مرحباً بكم في الصفحة الرسمية للقسم</p>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Digital Clock -->
+    <div class="digital-clock">
+      <div class="clock-display" id="clockDisplay">00:00:00</div>
+    </div>
+
+    <!-- Students Section -->
+    <section id="students" class="section">
+      <div class="section-header">
+        <h2><i class="fas fa-users"></i> قائمة التلاميذ</h2>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon male"><i class="fas fa-boy"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">الذكور</div>
+            <div class="stat-value" id="malesCount">0</div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon female"><i class="fas fa-girl"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">الإناث</div>
+            <div class="stat-value" id="femalesCount">0</div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon total"><i class="fas fa-users"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">الإجمالي</div>
+            <div class="stat-value" id="totalCount">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="students-list-container">
+        <table class="students-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الاسم</th>
+              <th>اللقب</th>
+              <th>الجنس</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody">
+            <!-- Students will be populated here -->
+          </tbody>
+        </table>
+        <div id="noStudentsMessage" class="no-data-message">
+          <i class="fas fa-inbox"></i>
+          <p>لا توجد بيانات تلاميذ حتى الآن</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section id="subjects" class="section">
+      <div class="section-header">
+        <h2><i class="fas fa-book"></i> جدول المواد ومعاملاتها</h2>
+      </div>
+      
+      <div class="subjects-grid" id="subjectsGrid">
+        <!-- Subjects will be populated here -->
+      </div>
+      <div id="noSubjectsMessage" class="no-data-message">
+        <i class="fas fa-inbox"></i>
+        <p>لا توجد مواد مضافة حتى الآن</p>
+      </div>
+    </section>
+
+    <!-- Announcements Section -->
+    <section id="announcements" class="section">
+      <div class="section-header">
+        <h2><i class="fas fa-bullhorn"></i> إعلانات القسم</h2>
+      </div>
+      
+      <div class="announcements-container" id="announcementsContainer">
+        <!-- Announcements will be populated here -->
+      </div>
+      <div id="noAnnouncementsMessage" class="no-data-message">
+        <i class="fas fa-inbox"></i>
+        <p>لا توجد إعلانات حتى الآن</p>
+      </div>
+    </section>
+
+    <!-- Top Students Section -->
+    <section id="top-students" class="section">
+      <div class="section-header">
+        <h2><i class="fas fa-trophy"></i> أفضل التلاميذ</h2>
+      </div>
+      
+      <div class="top-students-grid">
+        <div class="top-student-card">
+          <div class="rank-badge">1</div>
+          <div class="rank-title">الأول في القسم</div>
+          <div class="student-name" id="topStudent">-</div>
+          <i class="fas fa-crown"></i>
+        </div>
+        
+        <div class="top-student-card">
+          <div class="rank-badge">2</div>
+          <div class="rank-title">أفضل معدل</div>
+          <div class="student-name" id="bestAverage">-</div>
+          <i class="fas fa-star"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links Section -->
+    <section id="links" class="section">
+      <div class="section-header">
+        <h2><i class="fas fa-link"></i> روابط مهمة</h2>
+      </div>
+      
+      <div class="links-grid">
+        <a href="#" id="schoolMapLink" class="link-card" target="_blank">
+          <i class="fas fa-map-location-dot"></i>
+          <span>موقع الثانوية على الخريطة</span>
+        </a>
+        
+        <a href="#" id="schoolFacebookLink" class="link-card" target="_blank">
+          <i class="fab fa-facebook"></i>
+          <span>صفحة الثانوية على فيسبوك</span>
+        </a>
+        
+        <a href="#" id="developerFacebookLink" class="link-card" target="_blank">
+          <i class="fab fa-facebook"></i>
+          <span>فيسبوك المطور</span>
+        </a>
+        
+        <a href="#" id="developerInstagramLink" class="link-card" target="_blank">
+          <i class="fab fa-instagram"></i>
+          <span>إنستغرام المطور</span>
+        </a>
+        
+        <a href="#" id="developerTelegramLink" class="link-card" target="_blank">
+          <i class="fab fa-telegram"></i>
+          <span>تيليغرام المطور</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <p>قسم العلوم • جذع مشترك علمي 3</p>
+        <p>منشئ الموقع: معروفي محمد</p>
+        <p>المساعدة: بركاني لقمان</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

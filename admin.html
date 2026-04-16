@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم - نظام إدارة القسم</title>
+  
+  <!-- Google Fonts - Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/admin-style.css">
+</head>
+<body>
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal active">
+    <div class="modal-content login-form">
+      <h2><i class="fas fa-lock"></i> تسجيل الدخول</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">اسم المستخدم</label>
+          <input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+        </div>
+        <div class="form-group">
+          <label for="password">كلمة المرور</label>
+          <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+        </div>
+        <button type="submit" class="btn-primary">دخول</button>
+      </form>
+      <p class="login-hint">بيانات الدخول الافتراضية: admin / 1234</p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDashboard" class="admin-dashboard hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h3><i class="fas fa-cog"></i> لوحة التحكم</h3>
+        <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <button class="menu-item active" data-tab="students">
+          <i class="fas fa-users"></i> إدارة التلاميذ
+        </button>
+        <button class="menu-item" data-tab="subjects">
+          <i class="fas fa-book"></i> إدارة المواد
+        </button>
+        <button class="menu-item" data-tab="announcements">
+          <i class="fas fa-bullhorn"></i> إدارة الإعلانات
+        </button>
+        <button class="menu-item" data-tab="top-students">
+          <i class="fas fa-trophy"></i> أفضل التلاميذ
+        </button>
+        <button class="menu-item" data-tab="links">
+          <i class="fas fa-link"></i> الروابط
+        </button>
+        <button class="menu-item" data-tab="settings">
+          <i class="fas fa-sliders-h"></i> الإعدادات
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+      <!-- Students Tab -->
+      <section id="students-tab" class="tab-content active">
+        <div class="tab-header">
+          <h2><i class="fas fa-users"></i> إدارة التلاميذ</h2>
+          <button id="addStudentBtn" class="btn-primary">
+            <i class="fas fa-plus"></i> إضافة تلميذ
+          </button>
+        </div>
+
+        <div class="students-management">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الاسم</th>
+                <th>اللقب</th>
+                <th>الجنس</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="adminStudentsTableBody">
+              <!-- Students will be populated here -->
+            </tbody>
+          </table>
+          <div id="noAdminStudentsMessage" class="no-data-message">
+            <i class="fas fa-inbox"></i>
+            <p>لا توجد بيانات تلاميذ</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subjects Tab -->
+      <section id="subjects-tab" class="tab-content">
+        <div class="tab-header">
+          <h2><i class="fas fa-book"></i> إدارة المواد</h2>
+          <button id="addSubjectBtn" class="btn-primary">
+            <i class="fas fa-plus"></i> إضافة مادة
+          </button>
+        </div>
+
+        <div class="subjects-management">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>اسم المادة</th>
+                <th>المعامل</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="adminSubjectsTableBody">
+              <!-- Subjects will be populated here -->
+            </tbody>
+          </table>
+          <div id="noAdminSubjectsMessage" class="no-data-message">
+            <i class="fas fa-inbox"></i>
+            <p>لا توجد مواد مضافة</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Announcements Tab -->
+      <section id="announcements-tab" class="tab-content">
+        <div class="tab-header">
+          <h2><i class="fas fa-bullhorn"></i> إدارة الإعلانات</h2>
+          <button id="addAnnouncementBtn" class="btn-primary">
+            <i class="fas fa-plus"></i> إضافة إعلان
+          </button>
+        </div>
+
+        <div class="announcements-management">
+          <div id="announcementsAdminContainer">
+            <!-- Announcements will be populated here -->
+          </div>
+          <div id="noAdminAnnouncementsMessage" class="no-data-message">
+            <i class="fas fa-inbox"></i>
+            <p>لا توجد إعلانات</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top Students Tab -->
+      <section id="top-students-tab" class="tab-content">
+        <div class="tab-header">
+          <h2><i class="fas fa-trophy"></i> أفضل التلاميذ</h2>
+        </div>
+
+        <div class="top-students-form">
+          <div class="form-group">
+            <label for="topStudentSelect">الأول في القسم</label>
+            <select id="topStudentSelect">
+              <option value="">اختر تلميذ</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bestAverageInput">أفضل معدل</label>
+            <input type="text" id="bestAverageInput" placeholder="أدخل اسم التلميذ">
+          </div>
+
+          <button id="saveTopStudentsBtn" class="btn-primary">
+            <i class="fas fa-save"></i> حفظ
+          </button>
+        </div>
+      </section>
+
+      <!-- Links Tab -->
+      <section id="links-tab" class="tab-content">
+        <div class="tab-header">
+          <h2><i class="fas fa-link"></i> الروابط</h2>
+        </div>
+
+        <div class="links-form">
+          <div class="form-group">
+            <label for="schoolMapUrl">رابط موقع الثانوية على الخريطة</label>
+            <input type="url" id="schoolMapUrl" placeholder="https://maps.google.com/...">
+          </div>
+
+          <div class="form-group">
+            <label for="schoolFacebookUrl">رابط صفحة الثانوية على فيسبوك</label>
+            <input type="url" id="schoolFacebookUrl" placeholder="https://facebook.com/...">
+          </div>
+
+          <div class="form-group">
+            <label for="devFacebookUrl">رابط فيسبوك المطور</label>
+            <input type="url" id="devFacebookUrl" placeholder="https://facebook.com/...">
+          </div>
+
+          <div class="form-group">
+            <label for="devInstagramUrl">رابط إنستغرام المطور</label>
+            <input type="url" id="devInstagramUrl" placeholder="https://instagram.com/...">
+          </div>
+
+          <div class="form-group">
+            <label for="devTelegramUrl">رابط تيليغرام المطور</label>
+            <input type="url" id="devTelegramUrl" placeholder="https://t.me/...">
+          </div>
+
+          <button id="saveLinksBtn" class="btn-primary">
+            <i class="fas fa-save"></i> حفظ الروابط
+          </button>
+        </div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section id="settings-tab" class="tab-content">
+        <div class="tab-header">
+          <h2><i class="fas fa-sliders-h"></i> الإعدادات</h2>
+        </div>
+
+        <div class="settings-form">
+          <div class="form-group">
+            <label for="siteTitle">عنوان الموقع</label>
+            <input type="text" id="siteTitle" placeholder="أدخل عنوان الموقع">
+          </div>
+
+          <div class="form-group">
+            <label for="schoolName">اسم المدرسة</label>
+            <input type="text" id="schoolName" placeholder="أدخل اسم المدرسة">
+          </div>
+
+          <div class="form-group">
+            <label for="className">اسم القسم</label>
+            <input type="text" id="className" placeholder="أدخل اسم القسم">
+          </div>
+
+          <div class="form-group">
+            <label for="welcomeMessage">رسالة الترحيب</label>
+            <textarea id="welcomeMessage" placeholder="أدخل رسالة الترحيب" rows="3"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="creatorName">منشئ الموقع</label>
+            <input type="text" id="creatorName" placeholder="أدخل اسم منشئ الموقع">
+          </div>
+
+          <div class="form-group">
+            <label for="helperName">المساعد</label>
+            <input type="text" id="helperName" placeholder="أدخل اسم المساعد">
+          </div>
+
+          <button id="saveSettingsBtn" class="btn-primary">
+            <i class="fas fa-save"></i> حفظ الإعدادات
+          </button>
+
+          <button id="resetDataBtn" class="btn-danger" style="margin-top: 20px;">
+            <i class="fas fa-trash"></i> مسح جميع البيانات
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <!-- Add/Edit Student Modal -->
+  <div id="studentModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="studentModalTitle">إضافة تلميذ</h3>
+        <button class="btn-close">&times;</button>
+      </div>
+      <form id="studentForm">
+        <div class="form-group">
+          <label for="studentName">الاسم</label>
+          <input type="text" id="studentName" placeholder="أدخل الاسم" required>
+        </div>
+        <div class="form-group">
+          <label for="studentLastName">اللقب</label>
+          <input type="text" id="studentLastName" placeholder="أدخل اللقب" required>
+        </div>
+        <div class="form-group">
+          <label for="studentGender">الجنس</label>
+          <select id="studentGender" required>
+            <option value="">اختر الجنس</option>
+            <option value="ذكر">ذكر</option>
+            <option value="أنثى">أنثى</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn-primary">حفظ</button>
+          <button type="button" class="btn-secondary btn-close-modal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Subject Modal -->
+  <div id="subjectModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="subjectModalTitle">إضافة مادة</h3>
+        <button class="btn-close">&times;</button>
+      </div>
+      <form id="subjectForm">
+        <div class="form-group">
+          <label for="subjectName">اسم المادة</label>
+          <input type="text" id="subjectName" placeholder="أدخل اسم المادة" required>
+        </div>
+        <div class="form-group">
+          <label for="subjectCoefficient">المعامل</label>
+          <input type="number" id="subjectCoefficient" placeholder="أدخل المعامل" min="1" required>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn-primary">حفظ</button>
+          <button type="button" class="btn-secondary btn-close-modal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Announcement Modal -->
+  <div id="announcementModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="announcementModalTitle">إضافة إعلان</h3>
+        <button class="btn-close">&times;</button>
+      </div>
+      <form id="announcementForm">
+        <div class="form-group">
+          <label for="announcementType">نوع الإعلان</label>
+          <select id="announcementType" required>
+            <option value="">اختر النوع</option>
+            <option value="فرض">فرض</option>
+            <option value="اختبار">اختبار</option>
+            <option value="تاريخ">تاريخ</option>
+            <option value="عام">عام</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="announcementSubject">المادة (اختياري)</label>
+          <select id="announcementSubject">
+            <option value="">لا يوجد</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="announcementDate">التاريخ</label>
+          <input type="date" id="announcementDate" required>
+        </div>
+        <div class="form-group">
+          <label for="announcementDescription">الوصف</label>
+          <textarea id="announcementDescription" placeholder="أدخل وصف الإعلان" rows="3"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn-primary">حفظ</button>
+          <button type="button" class="btn-secondary btn-close-modal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
